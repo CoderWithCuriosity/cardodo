@@ -1,6 +1,6 @@
 # Cardodo
 
-Buy tokens, spend tokens to reveal a PIN. Demo mode: tokens are free for now, and real payments can be plugged in later.
+Buy tokens, spend tokens to reveal a PIN.
 
 ## Requirements
 

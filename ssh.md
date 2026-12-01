@@ -94,10 +94,10 @@ Repository → **Settings** → **Secrets and variables** → **Actions** → **
 | Name | Value |
 | --- | --- |
 | `SSH_KEY` | The whole private key from step 4, including the `BEGIN` and `END` lines |
-| `SSH_HOST` | Your host, from cPanel → SSH Access |
-| `SSH_PORT` | Your SSH port, from cPanel → SSH Access |
-| `SSH_USER` | Your cPanel username |
-| `DEPLOY_PATH` | The full server folder where the site lives, e.g. `/home/your-cpanel-user/public_html/cardodo` |
+| `SSH_HOST` | `pld111.truehost.cloud` |
+| `SSH_PORT` | `1624` |
+| `SSH_USER` | `vtlwzxdp` |
+| `DEPLOY_PATH` | `/home/vtlwzxdp/cardodo.top` |
 
 Secrets can't be read back once saved. If you lose the key, make a new one.
 

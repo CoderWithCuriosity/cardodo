@@ -87,12 +87,7 @@
     </article>
 </section>
 
-<section class="fine-wrap">
-    <p class="fine">
-        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg>
-        Demo mode: no payment is taken. Real payments can be connected later.
-    </p>
-</section>
+
     </main>
 
     <footer class="footer">
