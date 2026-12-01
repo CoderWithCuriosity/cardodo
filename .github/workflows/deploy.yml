@@ -1,0 +1,57 @@
+name: Deploy to cPanel
+
+# Runs on every push to main. Packs the site into an archive, uploads it over SSH,
+# and unpacks it into the cPanel folder. Live data (data/*.json, uploaded QR images)
+# stays on the server and is never packed or overwritten.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Connect to the server
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Pack the project
+        # Excludes what must never reach the server: git data, this workflow, and the live
+        # data and uploads. The archive is written outside the project folder, so tar never archives itself.
+        run: |
+          tar -czf "$RUNNER_TEMP/release.tgz" \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./data/*.json' \
+            --exclude='./uploads/qr_*' \
+            --exclude='./serve.bat' \
+            .
+
+      - name: Upload the package
+        run: |
+          scp -P "$SSH_PORT" -i ~/.ssh/deploy_key "$RUNNER_TEMP/release.tgz" "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/release.tgz"
+
+      - name: Unpack on the server
+        run: |
+          ssh -p "$SSH_PORT" -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" \
+            "cd '$DEPLOY_PATH' && tar --touch -xzf release.tgz && rm release.tgz"
