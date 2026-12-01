@@ -28,7 +28,7 @@
         <aside class="sidebar" aria-label="Admin navigation">
             <a class="brand" href="../">
                 <svg class="icon brand-icon" aria-hidden="true"><use href="../assets/icons.svg#logo"/></svg>
-                <span><span data-site-name>Cardodo</span> <em>admin</em></span>
+                <span><span data-site-name>Cardcode</span> <em>admin</em></span>
             </a>
             <nav class="nav" id="nav" aria-label="Sections"></nav>
             <button class="nav-item logout" id="logoutBtn" type="button">

@@ -1,4 +1,4 @@
-# Cardodo root rules (Apache 2.4+, needs mod_rewrite and AllowOverride All, which XAMPP has)
+# Cardcode root rules (Apache 2.4+, needs mod_rewrite and AllowOverride All, which XAMPP has)
 
 Options -Indexes
 DirectoryIndex index.php

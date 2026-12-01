@@ -21,7 +21,7 @@
     <header class="topbar">
         <a class="brand" href="./">
             <svg class="icon brand-icon" aria-hidden="true"><use href="assets/icons.svg#logo"/></svg>
-            <span data-site-name>Cardodo</span>
+            <span data-site-name>Cardcode</span>
         </a>
         <nav class="site-nav" aria-label="Main">
             <a href="./" class="site-nav-link">
@@ -106,7 +106,7 @@
     </main>
 
     <footer class="footer">
-        <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#logo"/></svg> <span data-site-name>Cardodo</span></span>
+        <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#logo"/></svg> <span data-site-name>Cardcode</span></span>
         <span class="muted">Tokens unlock your PIN. Keep it to yourself.</span>
     </footer>
 

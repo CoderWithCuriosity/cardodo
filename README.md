@@ -1,4 +1,4 @@
-# Cardodo
+# Cardcode
 
 Buy tokens, spend tokens to reveal a PIN.
 

@@ -137,7 +137,7 @@ const DATA_DIR    = __DIR__ . '/../data';
 const MAX_EVENTS  = 5000;
 
 const DEFAULT_SETTINGS = [
-    'site_name'    => 'Cardodo',
+    'site_name'    => 'Cardcode',
     'tagline'      => 'Buy tokens. Spend them. Reveal your PIN.',
     'reveal_title' => 'Your secret PIN',
     'reveal_note'  => 'Keep this PIN private. Every reveal spends tokens.',
