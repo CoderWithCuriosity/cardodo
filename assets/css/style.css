@@ -1092,3 +1092,7 @@ img, svg, video { max-width: 100%; }
 .no-code-help p { margin: 0; }
 .no-code-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .no-code-actions .btn { flex: 1 1 140px; }
+
+/* Danger buttons (destructive admin actions) */
+.btn.danger-btn { color: #b4232f; border-color: #f0b3bc; background: #fff3f4; }
+.btn.danger-btn:hover:not(:disabled), .btn.danger-btn:focus-visible:not(:disabled) { color: #ffffff; background: #b4232f; border-color: #b4232f; }

@@ -416,6 +416,31 @@ switch ($action) {
         json_out(['ok' => true, 'balance' => $balance]);
         break;
 
+    case 'clear_visits':
+        // Removes visit and click records and resets visit counts. Users and tokens stay.
+        store_update('events', function (array &$events) {
+            $events = array_values(array_filter($events, fn($e) => !in_array($e['type'] ?? '', ['visit', 'click'], true)));
+        });
+        store_update('users', function (array &$users) {
+            foreach ($users as $vid => $u) {
+                $users[$vid]['visits'] = 0;
+            }
+        });
+        json_out(['ok' => true]);
+        break;
+
+    case 'clear_users':
+        // Removes every visitor, their balance, and every issued access code (the tokens in use).
+        // Payment requests stay, so the sales history is kept.
+        store_update('users', function (array &$users) {
+            $users = [];
+        });
+        store_update('codes', function (array &$codes) {
+            $codes = [];
+        });
+        json_out(['ok' => true]);
+        break;
+
     default:
         json_out(['ok' => false, 'error' => 'Unknown action'], 404);
 }

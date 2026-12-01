@@ -444,6 +444,10 @@
                 <div class="panel-head"><div><h2>Users & tokens</h2><p>Everyone who has visited. Add or remove tokens by hand.</p></div></div>
                 <div class="toolbar">
                     <span class="muted small">The 500 most recently active people</span>
+                    <div class="form-actions">
+                        <button class="btn btn-ghost small-btn" type="button" data-action="clear-visits">${icon('trash')} Clear visits</button>
+                        <button class="btn btn-ghost small-btn danger-btn" type="button" data-action="clear-users">${icon('trash')} Clear users & tokens</button>
+                    </div>
                     <input class="search" id="userSearch" type="search" placeholder="Search id, IP, source…" value="${esc(ui.userQuery)}">
                 </div>
                 <div class="table-wrap">
@@ -865,6 +869,17 @@
                     ui.evType = el.dataset.type;
                     return render();
                 case 'user-grant': return grantForm(el.dataset.vid);
+                case 'clear-visits':
+                    if (!confirm('Delete every visit and click record, and reset the visit counts? Users and their tokens stay. This cannot be undone.')) return;
+                    await api('clear_visits', {});
+                    toast('Visits cleared', 'success');
+                    return refresh();
+                case 'clear-users':
+                    if (!confirm('Delete ALL users, their token balances and every access code? Payment requests stay. This cannot be undone.')) return;
+                    if (!confirm('Are you sure? Everyone will start again with no tokens.')) return;
+                    await api('clear_users', {});
+                    toast('Users and tokens cleared', 'success');
+                    return refresh();
             }
         } catch (err) {
             toast(err.message, 'error');
