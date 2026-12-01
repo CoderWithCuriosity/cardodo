@@ -383,36 +383,6 @@
                             <small>We email this address each time a buyer requests a payment, so you can confirm it when you are back. Leave empty to turn emails off.</small></label>
                         <div class="form-actions"><button class="btn btn-primary" type="submit">${icon('check')} Save changes</button></div>
                     </form>
-
-                    <form class="card form-grid" data-form="smtp">
-                        <div>
-                            <h3>Email sending (SMTP)</h3>
-                            <p class="muted small">The mail account the site sends payment alerts from. Your mail provider gives you these details.</p>
-                        </div>
-                        <label class="field"><span>SMTP host</span>
-                            <input name="smtp_host" value="${esc(s.smtp_host || '')}" maxlength="120" placeholder="smtp.yourprovider.com"></label>
-                        <div class="split">
-                            <label class="field"><span>Port</span>
-                                <input type="number" min="1" max="65535" name="smtp_port" value="${esc(s.smtp_port || 587)}"></label>
-                            <label class="field"><span>Encryption</span>
-                                <select name="smtp_secure">
-                                    <option value="tls" ${(s.smtp_secure || 'tls') === 'tls' ? 'selected' : ''}>TLS (port 587)</option>
-                                    <option value="ssl" ${s.smtp_secure === 'ssl' ? 'selected' : ''}>SSL (port 465)</option>
-                                    <option value="" ${s.smtp_secure === '' ? 'selected' : ''}>None</option>
-                                </select></label>
-                        </div>
-                        <label class="field"><span>Username</span>
-                            <input name="smtp_user" value="${esc(s.smtp_user || '')}" maxlength="120" autocomplete="off"></label>
-                        <label class="field"><span>Password</span>
-                            <input type="password" name="smtp_pass" value="" autocomplete="new-password" placeholder="${s.smtp_pass_set ? 'Saved. Type a new one to change it' : 'Enter the SMTP password'}">
-                            <small>${s.smtp_pass_set ? 'A password is saved. Leave this empty to keep it.' : 'No password saved yet.'}</small></label>
-                        <label class="field"><span>Send emails from</span>
-                            <input type="email" name="smtp_from" value="${esc(s.smtp_from || '')}" maxlength="120" placeholder="Usually the same as the username"></label>
-                        <div class="form-actions">
-                            <button class="btn btn-primary" type="submit">${icon('check')} Save email settings</button>
-                            <button class="btn btn-ghost" type="button" data-action="mail-test">${icon('bolt')} Send test email</button>
-                        </div>
-                    </form>
                 </div>`;
         },
 
