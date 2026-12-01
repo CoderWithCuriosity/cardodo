@@ -5,6 +5,14 @@ DirectoryIndex index.php
 
 RewriteEngine On
 
+# Force HTTPS: send every plain http request to the https address (301).
+# Local addresses are left alone so XAMPP/localhost testing still works.
+# X-Forwarded-Proto covers hosts that terminate SSL before PHP sees the request.
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
 # Block the data and include folders completely
 RewriteRule ^(data|includes)(/|$) - [F,L]
 
