@@ -1,0 +1,14 @@
+# Live data: admin password hash, SMTP password, buyers and payments. Never commit this.
+data/*.json
+
+# Uploaded QR images are content, not code. Keep the folder's .htaccess.
+uploads/*
+!uploads/.htaccess
+
+# Local tools and editor files
+.claude/settings.local.json
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store

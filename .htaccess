@@ -1,0 +1,34 @@
+# Cardodo root rules (Apache 2.4+, needs mod_rewrite and AllowOverride All, which XAMPP has)
+
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Block the data and include folders completely
+RewriteRule ^(data|includes)(/|$) - [F,L]
+
+# Old addresses go to the clean ones: /track.php -> /shop, /buy.php -> /buy, /index.php -> /
+# (api.php is left alone, the frontend calls it directly)
+RewriteRule ^track\.php$ shop [R=301,L,QSA]
+RewriteRule ^index\.php$ ./ [R=301,L]
+RewriteRule ^(?!api\.php$)([A-Za-z0-9_-]+)\.php$ $1 [R=301,L,QSA]
+
+# Clean addresses: /buy runs buy.php, /shop runs shop.php. Only when that file exists.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA]
+
+# Never serve raw data or config files, even if they are requested directly
+<FilesMatch "\.(json|ini|log|bak|sql|env|md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Hide server details
+ServerSignature Off
