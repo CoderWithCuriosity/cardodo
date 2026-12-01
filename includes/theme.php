@@ -146,3 +146,13 @@ function theme_presets_list(): array
     }
     return $list;
 }
+
+/**
+ * URL for a static file, with its modified time as a version number. A changed file gets a new
+ * URL, so phones and browsers that cached the old copy fetch the new one. $prefix is '../' on admin pages.
+ */
+function asset_url(string $file, string $prefix = ''): string
+{
+    $time = @filemtime(__DIR__ . '/../' . $file);
+    return $prefix . $file . '?v=' . ($time !== false ? $time : 1);
+}

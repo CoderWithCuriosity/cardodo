@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Opening…</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <?php require_once __DIR__ . '/includes/bootstrap.php'; ?>
+    <link rel="stylesheet" href="<?= asset_url('assets/css/style.css') ?>">
     <?php require_once __DIR__ . '/includes/bootstrap.php'; echo theme_style_tag(get_settings()); ?>
 </head>
 <body class="site">
@@ -16,7 +17,7 @@
       Tracking link landing page. Share shop?c=CODE. It records the click on the
       backend, remembers the link in this browser, then sends the visitor to the home page.
     -->
-    <script src="config.js"></script>
+    <script src="<?= asset_url('config.js') ?>"></script>
     <script>
     (async () => {
         const code = (new URLSearchParams(location.search).get('c') || '').replace(/[^A-Za-z0-9_-]/g, '');
