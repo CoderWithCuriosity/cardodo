@@ -13,6 +13,7 @@ date_default_timezone_set('UTC');
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../vendor/autoload.php'; // PHPMailer, installed with Composer
 require_once __DIR__ . '/crypto.php';
+require_once __DIR__ . '/theme.php';
 
 /**
  * Address of the backend folder, used to build QR image links. Uses PUBLIC_BASE_URL
@@ -143,6 +144,10 @@ const DEFAULT_SETTINGS = [
     'reveal_pin'   => '0000',
     'reveal_cost'  => 5,
     'code_minutes' => 5,
+    // Colour theme: a THEME_PRESETS id, or 'custom' using the two colours below. See theme.php.
+    'theme'        => 'light',
+    'custom_bg'    => '#ffffff',
+    'custom_accent' => '#0a8a5c',
     // Address that gets an email when a buyer requests a payment. Empty = no emails.
     'notify_email' => '',
     // SMTP account used to send those emails. Set in the admin under PIN & site.

@@ -326,6 +326,13 @@
 
         reveal(d) {
             const s = d.settings;
+            const option = (value, label, bg, accent, checked) => `
+                <label class="theme-opt">
+                    <input type="radio" name="theme" value="${value}" ${checked ? 'checked' : ''}>
+                    <span class="theme-swatch" style="background:${bg}"><i style="background:${accent}"></i><b style="color:${accent}">Aa</b></span>
+                    <span>${esc(label)}</span>
+                </label>`;
+            const presets = (d.theme_presets || []).map((p) => option(p.id, p.label, p.bg, p.accent, s.theme === p.id)).join('');
             return `
                 <div class="panel-head"><div><h2>PIN & site</h2><p>The PIN buyers unlock, what it costs, and how the site reads.</p></div></div>
 
@@ -338,6 +345,24 @@
                 </div>
 
                 <div class="stack">
+                    <form class="card form-grid" data-form="theme">
+                        <div>
+                            <h3>Look & theme</h3>
+                            <p class="muted small">Pick a ready-made theme, or make your own with a background and an accent colour. Buttons, links and the hover and focus highlights follow the accent. Cards and lines follow the background.</p>
+                        </div>
+                        <div class="theme-grid">
+                            ${presets}
+                            ${option('custom', 'Custom', s.custom_bg, s.custom_accent, s.theme === 'custom')}
+                        </div>
+                        <div class="theme-custom-row">
+                            <label class="field"><span>Custom background</span>
+                                <input type="color" name="custom_bg" value="${esc(s.custom_bg)}"></label>
+                            <label class="field"><span>Custom accent</span>
+                                <input type="color" name="custom_accent" value="${esc(s.custom_accent)}"></label>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit">${icon('check')} Save theme</button></div>
+                    </form>
+
                     <form class="card form-grid" data-form="settings">
                         <label class="field"><span>Site name</span>
                             <input name="site_name" value="${esc(s.site_name)}" maxlength="60" required></label>
@@ -897,7 +922,7 @@
         const kind = form.dataset.form;
         const fd = Object.fromEntries(new FormData(form));
         try {
-            if (kind === 'settings' || kind === 'smtp') {
+            if (kind === 'settings' || kind === 'smtp' || kind === 'theme') {
                 await api('save_settings', fd);
             } else if (kind === 'password') {
                 if (fd.new !== fd.confirm) throw new Error('New passwords do not match');
@@ -906,6 +931,11 @@
                 form.reset();
             }
             toast('Saved', 'success');
+            if (kind === 'theme') {
+                // The theme is written into the page when it loads, so reload to show it everywhere.
+                setTimeout(() => location.reload(), 400);
+                return;
+            }
             await refresh();
         } catch (err) {
             toast(err.message, 'error');
@@ -913,7 +943,15 @@
     }
 
     function onViewInput(e) {
-        if (e.target.id === 'evSearch') {
+        const themeForm = e.target.closest('[data-form="theme"]');
+        if (themeForm && e.target.type === 'color') {
+            // Editing a custom colour selects "Custom" and updates its swatch straight away.
+            themeForm.querySelector('input[name="theme"][value="custom"]').checked = true;
+            const swatch = themeForm.querySelector('input[value="custom"] + .theme-swatch');
+            swatch.style.background = themeForm.elements.custom_bg.value;
+            swatch.querySelector('i').style.background = themeForm.elements.custom_accent.value;
+            swatch.querySelector('b').style.color = themeForm.elements.custom_accent.value;
+        } else if (e.target.id === 'evSearch') {
             ui.evQuery = e.target.value;
             renderEventsTable();
         } else if (e.target.id === 'userSearch') {

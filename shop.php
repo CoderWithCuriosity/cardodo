@@ -6,6 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Opening…</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <?php require_once __DIR__ . '/includes/bootstrap.php'; echo theme_style_tag(get_settings()); ?>
 </head>
 <body class="site">
     <main class="page">

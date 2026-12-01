@@ -154,6 +154,21 @@ switch ($action) {
             $updates['notify_email'] = $email;
         }
 
+        // Colour theme: a preset, or 'custom' with a background and an accent colour.
+        if (array_key_exists('theme', $body)) {
+            $theme = (string) $body['theme'];
+            $updates['theme'] = ($theme === 'custom' || isset(THEME_PRESETS[$theme])) ? $theme : THEME_DEFAULT;
+        }
+        foreach (['custom_bg' => 'Custom background', 'custom_accent' => 'Custom accent colour'] as $key => $label) {
+            if (array_key_exists($key, $body)) {
+                $hex = strtolower(trim((string) $body[$key]));
+                if (!theme_is_hex($hex)) {
+                    json_out(['ok' => false, 'error' => $label . ' must be a colour'], 422);
+                }
+                $updates[$key] = $hex;
+            }
+        }
+
         // SMTP. The password is only changed when a new one is typed, so the form can save without it.
         if (array_key_exists('smtp_host', $body)) $updates['smtp_host'] = substr(trim((string) $body['smtp_host']), 0, 120);
         if (array_key_exists('smtp_port', $body)) $updates['smtp_port'] = max(1, min(65535, (int) $body['smtp_port'] ?: 587));
@@ -567,6 +582,7 @@ function admin_bootstrap(): array
     return [
         'ok'       => true,
         'settings' => $settings,
+        'theme_presets' => theme_presets_list(),
         'presets'  => CRYPTO_PRESETS,
         'packages' => get_packages(true),
         'links'    => $linksOut,
