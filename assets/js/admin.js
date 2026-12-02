@@ -222,18 +222,16 @@
                     <td data-label="Status">${p.active ? '<span class="pill ok">Visible</span>' : '<span class="pill off">Hidden</span>'}</td>
                     <td class="actions">
                         <button class="icon-btn" type="button" title="Edit" data-action="pkg-edit" data-id="${esc(p.id)}">${icon('edit')}</button>
-                        <button class="icon-btn danger" type="button" title="Delete" data-action="pkg-del" data-id="${esc(p.id)}">${icon('trash')}</button>
                     </td>
                 </tr>`).join('');
             return `
                 <div class="panel-head">
-                    <div><h2>Packages</h2><p>What buyers can buy and how many tokens each pack gives them.</p></div>
-                    <button class="btn btn-primary" type="button" data-action="pkg-new">${icon('plus')} New package</button>
+                    <div><h2>Package</h2><p>The one fixed amount buyers can purchase. Edit it to change the tokens or the price shown.</p></div>
                 </div>
                 <div class="table-wrap">
                     <table class="cardy">
                         <thead><tr><th>Package</th><th>Tokens</th><th>Price shown</th><th>Badge</th><th>Status</th><th></th></tr></thead>
-                        <tbody>${rows || emptyRow(6, 'No packages yet')}</tbody>
+                        <tbody>${rows || emptyRow(6, 'No package found')}</tbody>
                     </table>
                 </div>`;
         },
@@ -375,9 +373,6 @@
                         <label class="field"><span>Tokens per reveal</span>
                             <input type="number" min="0" max="1000" name="reveal_cost" value="${esc(s.reveal_cost)}">
                             <small>Set 0 to make revealing free.</small></label>
-                        <label class="field"><span>Code expires after (minutes)</span>
-                            <input type="number" min="1" max="120" name="code_minutes" value="${esc(s.code_minutes)}">
-                            <small>How long an issued code stays valid. Recommended: 5.</small></label>
                         <label class="field"><span>Payment alert email</span>
                             <input type="email" name="notify_email" value="${esc(s.notify_email || '')}" maxlength="120" placeholder="you@example.com">
                             <small>We email this address each time a buyer requests a payment, so you can confirm it when you are back. Leave empty to turn emails off.</small></label>
@@ -769,10 +764,11 @@
         openForm({
             title: p ? 'Edit package' : 'New package',
             submit: p ? 'Save package' : 'Create package',
-            values: p || { active: true, sort: 10, tokens: 10 },
+            values: p || { active: true, sort: 10, tokens: 10, expire_minutes: 5 },
             fields: [
                 { name: 'name', label: 'Package name', required: true, maxlen: 60 },
                 { name: 'tokens', label: 'Tokens included', type: 'number', min: 1, required: true, hint: 'Tokens the buyer’s code is worth' },
+                { name: 'expire_minutes', label: 'Code expires after (minutes)', type: 'number', min: 1, required: true, hint: 'How long the buyer has to use the code. Recommended: 5' },
                 { name: 'price_label', label: 'Price shown on the card', maxlen: 40, hint: 'Optional, e.g. $4.99 or 5 USDT' },
                 { name: 'badge', label: 'Badge', maxlen: 20, hint: 'Optional, e.g. Popular' },
                 { name: 'description', label: 'Description', type: 'textarea', maxlen: 200 },
@@ -844,13 +840,7 @@
                     toast('Request rejected', 'success');
                     return refresh();
                 case 'pin-change': return pinForm();
-                case 'pkg-new': return packageForm();
                 case 'pkg-edit': return packageForm(ui.data.packages.find((p) => p.id === el.dataset.id));
-                case 'pkg-del':
-                    if (!confirm('Delete this package? Buyers will no longer see it.')) return;
-                    await api('delete_package', { id: el.dataset.id });
-                    toast('Package deleted', 'success');
-                    return refresh();
                 case 'link-new': return linkForm();
                 case 'link-del':
                     if (!confirm('Delete this link? Its past activity stays in the log.')) return;

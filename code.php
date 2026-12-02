@@ -59,7 +59,7 @@
     <div class="card empty-card">
         <svg class="icon big" aria-hidden="true"><use href="assets/icons.svg#coin"/></svg>
         <h2>No active code</h2>
-        <p class="muted">Buy a token pack to get a code.</p>
+        <p class="muted">Buy a token package to get a code.</p>
         <a class="btn btn-primary" href="buy"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#coin"/></svg> Buy tokens</a>
     </div>
 </section>

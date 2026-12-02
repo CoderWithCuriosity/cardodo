@@ -52,7 +52,7 @@
 <section class="page-head">
     <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#coin"/></svg><span>Step 1 of 3</span></p>
     <h1>Buy <span class="grad">tokens</span></h1>
-    <p class="lead">Choose a pack. You will get a one-time code that expires in <strong><span data-code-minutes>5</span> minutes</strong>.</p>
+    <p class="lead">Choose a package. You will get a one-time code that expires in <strong><span data-code-minutes>5</span> minutes</strong>.</p>
 </section>
 
 <!-- Shown only after the buyer clicks Buy: the address and QR appear here, never before -->

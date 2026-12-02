@@ -146,7 +146,7 @@ function public_state(string $vid): array
             'cost'      => (int) $s['reveal_cost'],
             'available' => trim((string) $s['reveal_pin']) !== '',
         ],
-        'code_minutes'    => (int) $s['code_minutes'],
+        'code_minutes'    => max(1, (int) (get_packages()[0]['expire_minutes'] ?? $s['code_minutes'])),
         'crypto_wallets'  => wallet_options($s),
         'packages'        => get_packages(),
         'user'            => [
@@ -196,9 +196,10 @@ function buy_package(string $vid, string $packageId, string $walletId): void
     $ref    = ref_code();
     $name   = (string) $package['name'];
     $tokens = (int) $package['tokens'];
+    $expire = max(1, (int) ($package['expire_minutes'] ?? 5));
 
     // Create a payment reference. The admin approves it once the crypto arrives.
-    $payment = store_update('payments', function (array &$list) use ($vid, $name, $tokens, $ref, $wallet) {
+    $payment = store_update('payments', function (array &$list) use ($vid, $name, $tokens, $ref, $wallet, $expire) {
         // Housekeeping: forget requests older than a week.
         $list = array_values(array_filter($list, fn($p) => strtotime($p['created_at']) > time() - 604800));
 
@@ -215,6 +216,7 @@ function buy_package(string $vid, string $packageId, string $walletId): void
             'vid'        => $vid,
             'package'    => $name,
             'tokens'     => $tokens,
+            'expire_minutes' => $expire,
             'token'      => $wallet['token'],
             'network'    => $wallet['network'],
             'address'    => $wallet['address'],

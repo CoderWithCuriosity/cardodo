@@ -55,7 +55,7 @@
         <span data-tagline>Buy tokens. Spend them. Reveal your PIN.</span>
     </p>
     <h1>Unlock your <span class="grad">secret PIN</span> in seconds.</h1>
-    <p class="lead">Buy a token pack, get a one-time code, and enter it to reveal your PIN. The code expires fast, so use it right away.</p>
+    <p class="lead">Buy a token package, get a one-time code, and enter it to reveal your PIN. The code expires fast, so use it right away.</p>
     <div class="cta">
         <a href="buy" class="btn btn-primary">
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#coin"/></svg> Buy tokens
@@ -71,7 +71,7 @@
         <span class="step-num">1</span>
         <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#coin"/></svg>
         <h3>Buy tokens</h3>
-        <p class="muted">Pick a pack. You get a code straight away.</p>
+        <p class="muted">Pick a package. You get a code straight away.</p>
     </article>
     <article class="card step">
         <span class="step-num">2</span>

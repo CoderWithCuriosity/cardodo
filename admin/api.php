@@ -97,31 +97,19 @@ switch ($action) {
             'description' => clean_text($body['description'] ?? '', 200),
             'active'      => !empty($body['active']),
             'sort'        => (int) ($body['sort'] ?? 0),
+            'expire_minutes' => max(1, min(120, (int) ($body['expire_minutes'] ?? 5))),
         ];
-        $id = preg_replace('/[^a-z0-9_-]/', '', strtolower((string) ($body['id'] ?? '')));
-
-        $id = store_update('packages', function (array &$list) use ($id, $pkg) {
-            if ($id === '') {
-                $id = 'pkg_' . bin2hex(random_bytes(4));
-            }
-            foreach ($list as $i => $existing) {
-                if (($existing['id'] ?? '') === $id) {
-                    $list[$i] = ['id' => $id] + $pkg;
-                    return $id;
-                }
-            }
-            $list[] = ['id' => $id] + $pkg;
+        // The shop has one package. Saving always updates that package, and never adds another.
+        $id = store_update('packages', function (array &$list) use ($pkg) {
+            $id = (string) ($list[0]['id'] ?? 'fixed');
+            $list = [['id' => $id] + $pkg];
             return $id;
         });
         json_out(['ok' => true, 'id' => $id]);
         break;
 
     case 'delete_package':
-        $id = (string) ($body['id'] ?? '');
-        store_update('packages', function (array &$list) use ($id) {
-            $list = array_values(array_filter($list, fn($p) => ($p['id'] ?? '') !== $id));
-        });
-        json_out(['ok' => true]);
+        json_out(['ok' => false, 'error' => 'The shop has one package. Edit it instead of deleting it.'], 403);
         break;
 
     case 'save_settings':
@@ -331,7 +319,7 @@ switch ($action) {
         }
 
         $p   = $payment['row'];
-        $row = issue_code($p['vid'], $p['package'], (int) $p['tokens'], $p['ref'] ?? null);
+        $row = issue_code($p['vid'], $p['package'], (int) $p['tokens'], $p['ref'] ?? null, isset($p['expire_minutes']) ? (int) $p['expire_minutes'] : null);
 
         store_update('payments', function (array &$list) use ($id, $row) {
             foreach ($list as $i => $p) {

@@ -181,7 +181,7 @@ const CRYPTO_PRESETS = [
 ];
 
 const DEFAULT_PACKAGES = [
-    ['id' => 'fixed', 'name' => '1000 Tokens', 'tokens' => 1000, 'price_label' => '', 'badge' => '', 'description' => 'One fixed amount. Each code works once.', 'active' => true, 'sort' => 1],
+    ['id' => 'fixed', 'name' => '1000 Tokens', 'tokens' => 1000, 'price_label' => '', 'badge' => '', 'description' => 'One fixed amount. Each code works once.', 'active' => true, 'sort' => 1, 'expire_minutes' => 5],
 ];
 
 /* ---------- Output helpers ---------- */
@@ -313,15 +313,21 @@ function get_settings(): array
     return array_merge(DEFAULT_SETTINGS, store_read('settings'));
 }
 
-/** Active packages for buyers, or every package when $includeHidden is true. */
+/**
+ * The shop has exactly one package. Returns it: the active one for buyers, or the
+ * package itself when $includeHidden is true (admin). Falls back to the default when none is saved.
+ */
 function get_packages(bool $includeHidden = false): array
 {
     $list = array_values(array_filter(store_read('packages'), fn($p) => is_array($p)));
+    if ($list === []) {
+        $list = DEFAULT_PACKAGES;
+    }
     if (!$includeHidden) {
         $list = array_values(array_filter($list, fn($p) => !empty($p['active'])));
     }
     usort($list, fn($a, $b) => ((int) ($a['sort'] ?? 0)) <=> ((int) ($b['sort'] ?? 0)));
-    return $list;
+    return array_slice($list, 0, 1);
 }
 
 /* ---------- Visitors, attribution and events ---------- */
@@ -448,9 +454,9 @@ function admin_end_session(bool $all = false): void
 /**
  * Issue a one-time code for a visitor. Called when an admin approves a payment. Returns the code row that was stored.
  */
-function issue_code(string $vid, string $packageName, int $tokens, ?string $ref): array
+function issue_code(string $vid, string $packageName, int $tokens, ?string $ref, ?int $minutes = null): array
 {
-    $minutes = max(1, (int) get_settings()['code_minutes']);
+    $minutes = max(1, (int) ($minutes ?? get_settings()['code_minutes']));
     $now = time();
 
     return store_update('codes', function (array &$codes) use ($vid, $packageName, $tokens, $ref, $now, $minutes) {
