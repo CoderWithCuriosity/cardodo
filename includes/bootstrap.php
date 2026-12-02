@@ -181,9 +181,7 @@ const CRYPTO_PRESETS = [
 ];
 
 const DEFAULT_PACKAGES = [
-    ['id' => 'starter', 'name' => 'Starter', 'tokens' => 10,  'price_label' => '', 'badge' => '',          'description' => 'Enough for a couple of reveals.',   'active' => true, 'sort' => 1],
-    ['id' => 'pro',     'name' => 'Pro',     'tokens' => 50,  'price_label' => '', 'badge' => 'Popular',   'description' => 'Best value for regular users.',     'active' => true, 'sort' => 2],
-    ['id' => 'elite',   'name' => 'Elite',   'tokens' => 150, 'price_label' => '', 'badge' => 'Best deal', 'description' => 'Unlock as many times as you like.',  'active' => true, 'sort' => 3],
+    ['id' => 'fixed', 'name' => '1000 Tokens', 'tokens' => 1000, 'price_label' => '', 'badge' => '', 'description' => 'One fixed amount. Each code works once.', 'active' => true, 'sort' => 1],
 ];
 
 /* ---------- Output helpers ---------- */
